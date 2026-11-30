@@ -36,6 +36,153 @@ class Artifact(ArtifactData):
         return super().__new__(Artifact.artifact_type_registry[artifact_type])
     
 
+        @property
+        def _identifier(self):
+            return self.identifier
+        
+        @_identifier.setter
+        def _identifier(self, identifier):
+            with self as artifact:
+                art.identifier = identifier
+                
+        @property
+        def _client(self):
+            return self.client
+        
+        @_client.setter
+        def _client(self, client):
+            with self as artifact:
+                art.client = client
+                
+        @property
+        def _parent(self):
+            return self.parent
+        
+        @_parent.setter
+        def _parent(self, parent):
+            with self as artifact:
+                art.parent = parent
+                
+        @property
+        def _statement_of_work(self):
+            return self.statement_of_work
+        
+        @_statement_of_work.setter
+        def _statement_of_work(self, statement_of_work):
+            with self as artifact:
+                art.statement_of_work = statement_of_work
+                
+        @property
+        def _work_breakdown(self):
+            return self.work_breakdown
+        
+        @_work_breakdown.setter
+        def _work_breakdown(self, work_breakdown):
+            with self as artifact:
+                art.work_breakdown = work_breakdown
+                
+        @property
+        def _detail(self):
+            return self.detail
+        
+        @_detail.setter
+        def _detail(self, detail):
+            with self as artifact:
+                art.detail = detail
+                
+        @property
+        def _work_authorization(self):
+            return self.work_authorization
+        
+        @_work_authorization.setter
+        def _work_authorization(self, work_authorization):
+            with self as artifact:
+                art.work_authorization = work_authorization
+                
+        @property
+        def _state(self):
+            return self.state
+        
+        @_state.setter
+        def _state(self, state):
+            with self as artifact:
+                art.state = state
+                
+        @property
+        def _created(self):
+            return self.created
+        
+        @_created.setter
+        def _created(self, created):
+            with self as artifact:
+                art.created = created
+                
+        @property
+        def _started(self):
+            return self.started
+        
+        @_started.setter
+        def _started(self, started):
+            with self as artifact:
+                art.started = started
+                
+        @property
+        def _completed(self):
+            return self.completed
+        
+        @_completed.setter
+        def _completed(self, completed):
+            with self as artifact:
+                art.completed = completed
+                
+        @property
+        def _resources(self):
+            return self.resources
+        
+        @_resources.setter
+        def _resources(self, resources):
+            with self as artifact:
+                art.resources = resources
+                
+        @property
+        def _deliverables(self):
+            return self.deliverables
+        
+        @_deliverables.setter
+        def _deliverables(self, deliverables):
+            with self as artifact:
+                art.deliverables = deliverables
+                
+        @property
+        def _plan(self):
+            return self.plan
+        
+        @_plan.setter
+        def _plan(self, plan):
+            with self as artifact:
+                art.plan = plan
+                
+        @property
+        def _proxy(self):
+            return self.proxy
+        
+        @_proxy.setter
+        def _proxy(self, proxy):
+            with self as artifact:
+                art.proxy = proxy
+                
+        @property
+        def _results(self):
+            return self.results
+        
+        @_results.setter
+        def _results(self, results):
+            with self as artifact:
+                art.results = results
+                
+
+
+
 
     def __enter__(self):
         """Use a context manager when updating an Artifact so that manual updates are synchronyzed with automated updates"""
