@@ -338,6 +338,12 @@ def select_artifact(filtered_list_frame: FilteredListFrame) -> None:
                 filtered_list_frame.child_filtered_list_frame.set_filtered_list(children_artifacts)
             else:
                 filtered_list_frame.child_filtered_list_frame.set_filtered_list([])
+        elif children_artifacts_ids == filtered_artifacts_ids:
+            if not filtered_list_frame.selected_item_object.client.is_null():
+                client_id = filtered_list_frame.selected_item_object.client.build()
+                filtered_list_frame.child_filtered_list_frame.set_selected_item(client_id)
+            else:
+                filtered_list_frame.child_filtered_list_frame.set_filtered_list(open_children)
         else:
             filtered_list_frame.child_filtered_list_frame.set_filtered_list(open_children)
 
