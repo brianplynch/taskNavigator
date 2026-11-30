@@ -315,10 +315,14 @@ def proxy_hours_command(filtered_list_frame: FilteredListFrame) -> None:
 def select_artifact(filtered_list_frame: FilteredListFrame) -> None:
     # auto select the parent
     if filtered_list_frame.parent_filtered_list_frame:
-        current_selected_artifact = filtered_list_frame.selected_item_object.identifier.build()
+        current_selected_artifact_id = filtered_list_frame.selected_item_object.identifier.build()
         parent_id_text = filtered_list_frame.selected_item_object.parent.build()
-        filtered_list_frame.parent_filtered_list_frame.set_selected_item(parent_id_text)
-        filtered_list_frame.set_selected_item(current_selected_artifact)
+        if filtered_list_frame.parent_filtered_list_frame.selected_item_object.identifier.build() == parent_id_text and not filtered_list_frame.selected_item_object.proxy.is_null():
+            proxy_id = filtered_list_frame.selected_item_object.proxy.build()
+            filtered_list_frame.parent_filtered_list_frame.set_selected_item(proxy_id)
+        else:
+            filtered_list_frame.parent_filtered_list_frame.set_selected_item(parent_id_text)
+        filtered_list_frame.set_selected_item(current_selected_artifact_id)
     
     # auto filter in-work children, alternately all children after a second click
     if filtered_list_frame.child_filtered_list_frame:
